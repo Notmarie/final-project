@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feed • Whispyr</title>
+  <meta name="description" content="Sapphire Chat — Feed (hybrid Discord + Twitter layout)">
+
+  <style>
+    /* ==== VARIABLES ==== */
+    :root{
+      --sapphire-400:#4364f7;
+      --sapphire-500:#2351d6;
+      --bg-dark:#071025;
+      --panel-dark:#0f1724;
+      --muted:#98a0b3;
+      --accent:linear-gradient(135deg,var(--sapphire-400),#7a5cff);
+      --glass: rgba(255,255,255,0.03);
+      --card-shadow: 0 10px 30px rgba(6,12,40,0.6);
+      --radius:12px;
+      --text-light:#e7ecff;
+    }
+
+    /* Light mode overrides */
+    body.light-theme {
+      --bg-dark:#f6f9ff;
+      --panel-dark:#ffffff;
+      --muted:#6b7280;
+      --text-light:#091028;
+      background: linear-gradient(180deg,#fbfdff,#eef4ff);
+      color: var(--text-light);
+    }
+    /* Light-mode readability tweaks */
+    body.light-theme .sidebar .section-title{ color:#3b4863; }
+    body.light-theme .post .text{ color:#1a2240; }
+    body.light-theme .post .handle, 
+    body.light-theme .post .time,
+    body.light-theme .post-actions{ color:#4b5563; }
+    body.light-theme .post-actions button:hover{ background:rgba(0,0,0,0.04); color:#1a2240; }
+    /* Prevent FAB overlap with last items */
+    body.light-theme .feed{ padding-bottom:72px; }
+
+    /* ==== LAYOUT RESET ==== */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg-dark);color:var(--text-light);-webkit-font-smoothing:antialiased}
+    /* Ensure readable text when light theme is active */
+    body.light-theme html, body.light-theme body { color: var(--text-light); }
+    a{color:inherit;text-decoration:none}
+
+    /* App wrapper */
+    .app{display:flex;min-height:100vh;gap:20px;padding:18px;}
+
+    /* ===== SIDEBAR (Discord-like) ===== */
+    .sidebar{
+      width:240px;
+      background: linear-gradient(180deg,#071232 0%, #0f2a5a 100%);
+      color:var(--text-light);
+      padding:18px;
+      border-radius:14px;
+      box-shadow:var(--card-shadow);
+      display:flex;flex-direction:column;gap:12px;flex-shrink:0;
+      min-height:calc(100vh - 36px);position:sticky;top:18px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .gem{width:38px;height:38px;border-radius:8px;background:var(--accent);box-shadow:0 6px 18px rgba(70,90,220,0.35)}
+    .sidebar .section-title{font-size:0.85rem;color:#b7cffd;margin-top:6px;font-weight:700}
+    .nav-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .nav-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;color:var(--text-light);cursor:pointer;font-weight:700}
+    .nav-item:hover{background:rgba(255,255,255,0.02)}
+    .nav-item.active{background:rgba(255,255,255,0.04)}
+    .sidebar .user-row{margin-top:auto;display:flex;gap:10px;align-items:center}
+    .avatar-sm{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,0.06)}
+    /* Recording CTA styles no longer used */
+
+    /* ===== MAIN ===== */
+    .main{flex:1;display:flex;flex-direction:column;gap:14px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .title{font-size:1.4rem;font-weight:800}
+    .controls{display:flex;gap:10px;align-items:center}
+
+    /* Sapphire glow theme toggle */
+    .theme-toggle{position:relative;background:linear-gradient(135deg,#0F52BA,#6A5ACD);border:none;padding:8px 44px 8px 14px;border-radius:999px;color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(15,82,186,0.35)}
+    .theme-toggle::before{content:"";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:999px;background:#ffffff;box-shadow:0 0 10px rgba(106,90,205,0.45);transition:transform 0.25s ease}
+    body.light-theme .theme-toggle{background:linear-gradient(135deg,#5671f7,#9a5cff);box-shadow:0 8px 22px rgba(90,107,230,0.35)}
+    body.light-theme .theme-toggle::before{transform:translateY(-50%) translateX(-6px)}
+
+    /* FEED LAYOUT */
+    .feed-wrap{display:flex;gap:18px}
+    .feed{
+      flex:1.5;
+      min-width:420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:16px;box-shadow:var(--card-shadow);overflow:auto;
+      max-height: calc(100vh - 160px);
+    }
+
+    /* Composer modal handled separately */
+    .post-composer-preview{display:flex;gap:12px;margin-bottom:12px}
+    .post-composer-preview textarea{flex:1;background:transparent;border:1px dashed rgba(255,255,255,0.03);padding:10px;border-radius:10px;color:var(--text-light);min-height:70px;resize:none}
+    .btn-send{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:10px;color:var(--text-light);cursor:pointer}
+
+    /* single post */
+    .post {display:flex;gap:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);margin-bottom:12px}
+    .post .avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,255,255,0.04)}
+    .post .content{flex:1}
+    .post .meta{display:flex;align-items:center;gap:8px;align-items:flex-start}
+    .post .username{font-weight:800;color:var(--text-light)}
+    .post .handle{color:var(--muted);font-weight:700;margin-left:6px}
+    .post .time{margin-left:auto;color:var(--muted);font-size:12px}
+    .post .text{margin-top:8px;color:#dfeaff;line-height:1.45}
+    .post .attachments{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .post .attach-img{max-width:300px;border-radius:10px;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,0.45)}
+    .post-actions{display:flex;gap:10px;margin-top:10px;color:var(--muted)}
+    .post-actions button{background:transparent;border:none;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
+    .post-actions button:hover{color:var(--text-light);background:rgba(255,255,255,0.02)}
+
+    /* RIGHT column */
+    .side-right{width:300px;display:flex;flex-direction:column;gap:12px}
+    .widget{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;color:var(--text-light);box-shadow:var(--card-shadow)}
+
+    /* Floating create button */
+    .fab {
+      position:fixed;right:28px;bottom:28px;width:64px;height:64px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;font-weight:900;font-size:22px;box-shadow:0 12px 30px rgba(60,80,200,0.25);cursor:pointer;z-index:60;
+    }
+
+    /* Composer modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;z-index:80}
+    .modal{width:560px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:var(--card-shadow)}
+    .modal .row{display:flex;gap:12px}
+    .file-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .thumb{width:120px;height:80px;border-radius:8px;overflow:hidden;background:#0b1220;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+
+    /* small screens */
+    @media (max-width:1000px){
+      .app{padding:12px}
+      .sidebar{display:none}
+      .feed-wrap{flex-direction:column}
+      .side-right{width:100%}
+      .fab{right:16px;bottom:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" aria-label="Navigation">
+      <div class="brand"><span class="gem" aria-hidden="true"></span><span style="margin-left:8px;font-weight:800">Whispyr</span></div>
+
+      <div class="section-title">Navigation</div>
+      <div class="nav-list">
+        <div class="nav-item active" onclick="location.href='profile.html'">🏠 Profile</div>
+        <div class="nav-item" onclick="location.href='feed.html'">📰 Feed</div>
+        <div class="nav-item" onclick="location.href='chat.html'">💬 Chat</div>
+        <div class="nav-item" onclick="alert('Settings coming soon')">⚙️ Settings</div>
+      </div>
+
+      <div class="section-title">Direct</div>
+      <div class="nav-list">
+        <div class="nav-item"><img src="https://i.pravatar.cc/40?img=12" style="width:30px;height:30px;border-radius:50%;margin-right:8px">Sarah</div>
+        <div class="nav-item"><img src="https://i.pravatar.cc/40?img=5" style="width:30px;height:30px;border-radius:50%;margin-right:8px">Mike</div>
+      </div>
+
+      <!-- Start Recording CTA removed -->
+
+      <div class="user-row">
+        <div class="avatar-sm"><img src="https://i.pravatar.cc/100?img=47" style="width:100%;height:100%;object-fit:cover"></div>
+        <div>
+          <div style="font-weight:800">@Jordan</div>
+          <div style="font-size:12px;color:var(--muted)">Sapphire Tier</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="topbar">
+        <div class="title">Home • Feed</div>
+        <div class="controls">
+          <button id="themeToggle" class="theme-toggle">Light</button>
+          <button class="btn-ghost" onclick="location.href='profile.html'" style="margin-left: 10px;">Profile</button>
+          <button class="btn-ghost" onclick="location.href='chat.html'" style="margin-left: 5px;">Chat</button>
+          <button class="btn-ghost" onclick="location.href='index.html'" style="margin-left: 5px;">Home</button>
+        </div>
+      </div>
+
+      <div class="feed-wrap">
+        <!-- CENTER FEED -->
+        <section class="feed" aria-label="Feed timeline">
+          <!-- composer preview (for quick posting on wide screens) -->
+          <div id="composerPreview" class="post-composer-preview" style="display:none">
+            <textarea id="quickText" placeholder="Share something..."></textarea>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <input id="quickFile" type="file" accept="image/*,video/*" style="display:none" multiple>
+              <button class="btn-ghost" onclick="document.getElementById('quickFile').click()">Attach</button>
+              <button class="btn-send" onclick="openComposer()">Post</button>
+            </div>
+          </div>
+
+          <!-- posts container -->
+          <div id="feedList" aria-live="polite"></div>
+        </section>
+
+        <!-- RIGHT widgets -->
+        <aside class="side-right">
+          <div class="widget">
+            <h4>Community News</h4>
+            <p style="color:var(--muted)">Sapphire launch — tutorial series starting this week. Join the workshop!</p>
+          </div>
+
+          <div class="widget">
+            <h4>Active Now</h4>
+            <div style="display:flex;gap:8px;align-items:center">
+              <img src="https://i.pravatar.cc/40?img=2" style="width:36px;height:36px;border-radius:50%">
+              <img src="https://i.pravatar.cc/40?img=3" style="width:36px;height:36px;border-radius:50%">
+              <img src="https://i.pravatar.cc/40?img=7" style="width:36px;height:36px;border-radius:50%">
+              <div style="color:var(--muted);margin-left:8px">24 online</div>
+            </div>
+          </div>
+
+          <div class="widget">
+            <h4>Trending</h4>
+            <div style="color:var(--muted);font-size:14px">#sapphire-theme · #screenrecord · #ui</div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Create Post Button -->
+  <div class="fab" title="Create Post" onclick="openComposer()">＋</div>
+
+  <!-- Composer Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div style="width:48px;height:48px;border-radius:50%;overflow:hidden"><img src="https://i.pravatar.cc/100?img=47" style="width:100%;height:100%;object-fit:cover"></div>
+        <div style="font-weight:800">@Jordan • Create Post</div>
+      </div>
+
+      <form id="composerForm">
+        <textarea id="composerText" placeholder="Share something with the community..." style="width:100%;min-height:110px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text-light)"></textarea>
+
+        <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+          <input id="fileInput" type="file" accept="image/*,video/*" multiple style="display:none">
+          <button type="button" class="btn-ghost" onclick="document.getElementById('fileInput').click()">Attach media</button>
+          <div style="color:var(--muted);font-size:13px">You can attach images or short videos</div>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button type="button" class="btn-ghost" onclick="closeComposer()">Cancel</button>
+            <button type="submit" class="btn-send">Post</button>
+          </div>
+        </div>
+
+        <div id="filePreview" class="file-preview"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // === Theme toggle (persist) — unified to body.light-theme ===
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      const body = document.body;
+      const saved = localStorage.getItem('whispyr-theme');
+      if(saved === 'light') { body.classList.add('light-theme'); btn.textContent = 'Dark' }
+      else { btn.textContent = 'Light' }
+
+      btn.addEventListener('click', () => {
+        const isLight = body.classList.toggle('light-theme');
+        localStorage.setItem('whispyr-theme', isLight ? 'light' : 'dark');
+        btn.textContent = isLight ? 'Dark' : 'Light';
+      });
+    })();
+
+    // === Composer modal logic + file preview ===
+    const backdrop = document.getElementById('modalBackdrop');
+    const composerForm = document.getElementById('composerForm');
+    const fileInput = document.getElementById('fileInput');
+    const filePreview = document.getElementById('filePreview');
+    const feedList = document.getElementById('feedList');
+
+    function openComposer(){
+      backdrop.style.display = 'flex';
+      backdrop.setAttribute('aria-hidden','false');
+      filePreview.innerHTML = '';
+      fileInput.value = '';
+      document.getElementById('composerText').value = '';
+      document.getElementById('composerText').focus();
+    }
+
+    function closeComposer(){
+      backdrop.style.display = 'none';
+      backdrop.setAttribute('aria-hidden','true');
+    }
+
+    // preview files
+    fileInput.addEventListener('change', () => {
+      filePreview.innerHTML = '';
+      const files = Array.from(fileInput.files).slice(0,4); // limit previews
+      files.forEach(f => {
+        const type = f.type;
+        const node = document.createElement(type.startsWith('image/') ? 'img' : 'video');
+        node.className = 'thumb';
+        node.title = f.name;
+        if(type.startsWith('image/')){
+          node.src = URL.createObjectURL(f);
+        } else {
+          node.controls = true;
+          node.src = URL.createObjectURL(f);
+        }
+        filePreview.appendChild(node);
+      });
+    });
+
+    // Compose and post (front-end only)
+    composerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = document.getElementById('composerText').value.trim();
+      const files = Array.from(fileInput.files);
+
+      if(!text && files.length === 0){
+        alert('Please write something or attach media.');
+        return;
+      }
+
+      // build post element
+      const post = document.createElement('div');
+      post.className = 'post';
+      post.innerHTML = `
+        <div class="avatar"><img src="https://i.pravatar.cc/100?img=47" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content">
+          <div class="meta"><div class="username">You</div><div class="handle">@${(localStorage.getItem('chatUsername')||'Jordan')}</div><div class="time">· now</div></div>
+          <div class="text">${escapeHtml(text)}</div>
+          <div class="attachments"></div>
+          <div class="post-actions">
+            <button onclick="likePost(this)">👍 0</button>
+            <button onclick="replyPost()">💬</button>
+          </div>
+        </div>
+      `;
+
+      // add attachments previews
+      const attachWrap = post.querySelector('.attachments');
+      files.slice(0,4).forEach(f => {
+        const t = f.type;
+        if(t.startsWith('image/')){
+          const img = document.createElement('img');
+          img.className = 'attach-img';
+          img.src = URL.createObjectURL(f);
+          attachWrap.appendChild(img);
+        } else if (t.startsWith('video/')){
+          const vid = document.createElement('video');
+          vid.className = 'attach-img';
+          vid.controls = true;
+          vid.src = URL.createObjectURL(f);
+          attachWrap.appendChild(vid);
+        }
+      });
+
+      feedList.prepend(post);
+      closeComposer();
+    });
+
+    function escapeHtml(s){
+      return (s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    // demo posts (initial)
+    (function seed(){
+      const demo = [
+        {user:'Sarah Johnson', avatar:'https://i.pravatar.cc/100?img=12', time:'2h', text:'Has anyone tried the new screen recording feature? Works great for quick tutorials.'},
+        {user:'Mike Chen', avatar:'https://i.pravatar.cc/100?img=5', time:'3h', text:'I uploaded a short demo today — feedback welcome!'},
+        {user:'AI Moderator', avatar:'https://i.pravatar.cc/100?img=38', time:'5h', text:'Reminder: Keep discussions on topic and be kind.'}
+      ];
+      demo.forEach(d => {
+        const post = document.createElement('div');
+        post.className = 'post';
+        post.innerHTML = `
+          <div class="avatar"><img src="${d.avatar}" style="width:100%;height:100%;object-fit:cover"></div>
+          <div class="content">
+            <div class="meta"><div class="username">${d.user}</div><div class="handle">@${d.user.replace(/\s+/g,'')}</div><div class="time">${d.time}</div></div>
+            <div class="text">${escapeHtml(d.text)}</div>
+            <div class="post-actions">
+              <button onclick="likePost(this)">👍 12</button>
+              <button onclick="replyPost()">💬 3</button>
+            </div>
+          </div>
+        `;
+        feedList.appendChild(post);
+      });
+    })();
+
+    // small actions
+    function likePost(btn){
+      const parts = btn.textContent.split(' ');
+      const n = parseInt(parts[1]||0);
+      btn.innerHTML = `👍 ${n+1}`;
+    }
+    function replyPost(){ alert('Reply action (placeholder)'); }
+
+    // close modal when clicking backdrop
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeComposer(); });
+
+    // quick file attach (composerPreview usage)
+    const quickFile = document.getElementById('quickFile');
+    const quickText = document.getElementById('quickText');
+    if(quickFile){
+      quickFile.addEventListener('change', () => {
+        // show composer modal for attachments in small screens
+        openComposer();
+      });
+    }
+
+    // accessibility: ESC to close modal
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') closeComposer();
+    });
+  </script>
+</body>
+</html>
+

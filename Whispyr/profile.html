@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>@Jordan — Profile • Sapphire Chat</title>
+  <style>
+    :root{
+      --sapphire-400:#4364f7;
+      --sapphire-500:#2351d6;
+      --bg-dark:#0b1220;
+      --panel:#0f1724;
+      --muted:#98a0b3;
+      --glass:rgba(255,255,255,0.03);
+      --accent:linear-gradient(135deg,var(--sapphire-400),#7a5cff);
+      --radius-lg:12px;
+      --text-light:#e7ecff;
+      --card-shadow: 0 10px 30px rgba(6,14,40,0.6);
+    }
+
+    /* Page Reset */
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:linear-gradient(180deg,#071025 0%,#08122a 100%);color:var(--text-light);-webkit-font-smoothing:antialiased}
+    a {color:inherit;text-decoration:none}
+
+    /* App Layout */
+    .app {display:flex;min-height:100vh;gap:24px;padding:18px}
+
+    /* Sidebar (Discord-like) */
+    .sidebar {
+      width:220px;
+      background: linear-gradient(180deg,#071232 0%, #0f2a5a 100%);
+      padding:20px;
+      border-radius:14px;
+      box-shadow:var(--card-shadow);
+      display:flex;flex-direction:column;gap:18px;
+      flex-shrink:0;
+      min-height:calc(100vh - 36px);
+      position:sticky;top:18px;
+    }
+
+    .brand {display:flex;align-items:center;gap:10px;font-weight:700}
+    .gem {width:36px;height:36px;border-radius:8px;background:var(--accent);box-shadow:0 6px 18px rgba(70,90,220,0.35);display:inline-block}
+    .nav-section {margin-top:6px}
+    .nav-item {display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;color:var(--text-light);cursor:pointer;font-weight:600}
+    .nav-item:hover{background:rgba(255,255,255,0.03)}
+    .nav-item.active{background:rgba(255,255,255,0.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.02)}
+    .nav-item i{width:20px;text-align:center}
+
+    .sidebar-bottom {margin-top:auto;display:flex;flex-direction:column;gap:8px}
+    /* Recording CTA removed styles no longer used */
+
+    /* Main (center column) */
+    .main {flex:1;display:flex;flex-direction:column;gap:18px;align-items:center}
+    .container {width:100%;max-width:1000px}
+
+    /* Header area */
+    .topbar {display:flex;justify-content:space-between;align-items:center;width:100%;gap:12px}
+    .topbar .left {display:flex;gap:12px;align-items:center}
+    .title {font-size:1.25rem;font-weight:800}
+    .controls {display:flex;gap:8px;align-items:center}
+
+    /* Sapphire glow theme toggle */
+    .theme-toggle {position:relative;background:linear-gradient(135deg,#0F52BA,#6A5ACD);border:none;padding:8px 44px 8px 14px;border-radius:999px;color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(15,82,186,0.35)}
+    .theme-toggle::before {content:"";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:999px;background:#ffffff;box-shadow:0 0 10px rgba(106,90,205,0.45);transition:transform 0.25s ease}
+    body.light-theme .theme-toggle {background:linear-gradient(135deg,#5671f7,#9a5cff);box-shadow:0 8px 22px rgba(90,107,230,0.35)}
+    body.light-theme .theme-toggle::before {transform:translateY(-50%) translateX(-6px)}
+    .small-btn {background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--text-light);cursor:pointer}
+
+    /* Profile banner and card */
+    .profile-banner {
+      width:100%;height:180px;border-radius:14px;background:linear-gradient(135deg,#2b67df,#7a5cff);position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(20,30,80,0.35)
+    }
+
+    .profile-card {
+      margin-top:-70px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px);
+      border-radius:14px;
+      padding:26px;
+      box-shadow:0 12px 30px rgba(6,12,28,0.6);
+    }
+
+    .profile-avatar {
+      width:120px;height:120px;border-radius:50%;border:6px solid rgba(255,255,255,0.95);overflow:hidden;margin:-70px auto 10px;background:white;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 8px 30px rgba(20,30,60,0.45)
+    }
+    .profile-avatar img{width:100%;height:100%;object-fit:cover}
+
+    .profile-meta {text-align:center;margin-top:6px}
+    .username {font-weight:800;font-size:1.15rem}
+    .username .handle {color:var(--muted);font-weight:600;margin-left:8px}
+    .status {color:var(--muted);margin-top:6px;font-style:italic}
+
+    .profile-actions {display:flex;justify-content:center;gap:12px;margin-top:12px}
+    .btn-primary {
+      padding:10px 16px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(60,80,200,0.18)
+    }
+    .btn-outline {padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--text-light);cursor:pointer}
+
+    /* bio & stats */
+    .bio {max-width:760px;margin:14px auto;color:#dbe7ff;text-align:center}
+    .profile-stats {display:flex;justify-content:center;gap:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);margin-top:16px}
+    .stat {text-align:center}
+    .stat .value {font-weight:800;color:var(--sapphire-400);font-size:1.2rem}
+    .stat .label {color:var(--muted);font-size:0.9rem}
+
+    /* Quick links row */
+    .quick-links {display:flex;gap:10px;justify-content:center;margin-top:12px}
+    .link-pill {padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--text-light)}
+
+    /* Right column (optional) */
+    .layout {display:flex;gap:20px}
+    .center-col {flex:1}
+    .right-col {width:320px;display:flex;flex-direction:column;gap:12px}
+
+    .widget {background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;color:var(--text-light);box-shadow:0 8px 20px rgba(10,14,30,0.45)}
+
+    /* Responsiveness */
+    @media (max-width:980px){
+      .app{padding:12px}
+      .sidebar{display:none}
+      .layout{flex-direction:column}
+      .right-col{width:100%}
+      .profile-card{padding:18px}
+    }
+
+    /* Light theme overrides (applied to body.light-theme) */
+    body.light-theme{
+      --bg-dark:#f5f8ff;
+      --panel:#ffffff;
+      --muted:#6b7280;
+      --text-light:#071028;
+      background:linear-gradient(180deg,#f7fbff,#eef4ff);
+      color:var(--text-light)
+    }
+    body.light-theme .sidebar {background:linear-gradient(180deg,#eef5ff,#eef0ff);color:var(--text-light)}
+    body.light-theme .profile-banner {filter:grayscale(0.02)}
+    body.light-theme .profile-card {background:white}
+    body.light-theme .btn-outline {border-color:rgba(0,0,0,0.06);color:var(--text-light)}
+    /* Light-mode readability tweaks */
+    body.light-theme .nav-item { color:#1a2240; }
+    body.light-theme .nav-item:hover { background:rgba(0,0,0,0.04); }
+    body.light-theme .bio { color:#1a2240; }
+    body.light-theme .stat .label { color:#4b5563; }
+    body.light-theme .link-pill { background:rgba(0,0,0,0.04); border:1px solid rgba(0,0,0,0.08); color:#1a2240; }
+    body.light-theme .widget { background:#ffffff; color:#1a2240; }
+    /* Bottom spacing to avoid tight layout */
+    body.light-theme .app { padding-bottom:72px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand"><span class="gem" aria-hidden="true"></span><span>Whispyr</span></div>
+
+      <div class="nav-section">
+        <div class="nav-item active" onclick="location.href='profile.html'">
+          <i>🏠</i><span>Profile</span>
+        </div>
+        <div class="nav-item" onclick="location.href='feed.html'">
+          <i>📰</i><span>Feed</span>
+        </div>
+        <div class="nav-item" onclick="location.href='chat.html'">
+          <i>💬</i><span>Chat</span>
+        </div>
+        <div class="nav-item" onclick="alert('Settings page coming soon')">
+          <i>⚙️</i><span>Settings</span>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div style="font-size:13px;color:var(--muted)">Signed in as</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="width:36px;height:36px;border-radius:50%;overflow:hidden"><img src="https://i.pravatar.cc/100?img=47" style="width:100%;height:100%;object-fit:cover"></div>
+          <div style="font-weight:700">@Jordan</div>
+        </div>
+
+        <!-- Start Recording CTA removed -->
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="container">
+        <div class="topbar">
+          <div class="left">
+            <div class="title">Profile</div>
+          </div>
+          <div class="controls">
+            <button id="themeToggle" class="theme-toggle" title="Toggle theme">Light</button>
+            <button class="small-btn" onclick="location.href='feed.html'">Go to Feed</button>
+            <button class="small-btn" onclick="location.href='chat.html'">Open Chat</button>
+            <button class="small-btn" onclick="location.href='index.html'" style="background: rgba(255,255,255,0.1);">Home</button>
+          </div>
+        </div>
+
+        <!-- Banner -->
+        <div class="profile-banner" role="img" aria-label="Sapphire banner"></div>
+
+        <!-- Profile card -->
+        <div class="profile-card">
+          <div class="profile-avatar"><img src="https://i.pravatar.cc/300?img=47" alt="Profile avatar"></div>
+
+          <div class="profile-meta">
+            <div class="username">@Jordan <span class="handle">✦ Sapphire Tier</span></div>
+            <div class="status">Status: "Building cool stuff 🚀"</div>
+          </div>
+
+          <div class="profile-actions">
+            <button class="btn-primary" onclick="alert('Edit profile (placeholder)')">Edit Profile</button>
+            <button class="btn-outline" onclick="alert('Message sent (placeholder)')">Message</button>
+            <button class="btn-outline" onclick="copyProfileLink()">Copy Profile Link</button>
+          </div>
+
+          <p class="bio">Designer • Frontend tinkerer • Gamer • Loves making UI that sparkles like a sapphire — available for collaborations and tutorials.</p>
+
+          <div class="profile-stats">
+            <div class="stat"><div class="value">128</div><div class="label">Posts</div></div>
+            <div class="stat"><div class="value">45</div><div class="label">Recordings</div></div>
+            <div class="stat"><div class="value">892</div><div class="label">Reactions</div></div>
+          </div>
+
+          <div class="quick-links" style="margin-top:18px">
+            <div class="link-pill" onclick="location.href='feed.html'">View feed</div>
+            <div class="link-pill" onclick="location.href='chat.html'">Open chat</div>
+            <div class="link-pill" onclick="alert('Share profile (placeholder)')">Share</div>
+          </div>
+        </div>
+
+        <!-- Layout with center and right widgets -->
+        <div class="layout" style="margin-top:18px">
+          <div class="center-col">
+
+            <!-- Recent activity feed (placeholder) -->
+            <div class="widget">
+              <h4>Recent Activity</h4>
+              <p style="color:var(--muted)">No recent activity yet — post something in the feed to show up here.</p>
+            </div>
+
+            <!-- Example posts preview -->
+            <div class="widget" style="margin-top:12px">
+              <h4>Latest Posts</h4>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:10px">
+                <div style="width:44px;height:44px;border-radius:50%;overflow:hidden"><img src="https://i.pravatar.cc/100?img=12" style="width:100%;height:100%;object-fit:cover"></div>
+                <div>
+                  <div style="font-weight:700">Sarah Johnson <span style="color:var(--muted);font-weight:600">· 2h</span></div>
+                  <div style="color:#dbe7ff">Has anyone tried the new screen recording feature? Works great for quick tutorials.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <aside class="right-col">
+            <div class="widget">
+              <h4>About</h4>
+              <p style="color:var(--muted)">Sapphire Chat Community — a place to create, share and learn. Built with a shimmering UI and helpful AI moderation.</p>
+            </div>
+            <div class="widget">
+              <h4>Badges</h4>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+                <div style="background:var(--accent);padding:8px;border-radius:8px;color:white">Top Contributor</div>
+                <div style="background:linear-gradient(90deg,#ffb86b,#ff6b6b);padding:8px;border-radius:8px;color:white">Moderator</div>
+                <div style="background:linear-gradient(90deg,#6f5bff,#2b7ee6);padding:8px;border-radius:8px;color:white">Recorder</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Theme toggle (persists)
+    (function() {
+      const toggle = document.getElementById('themeToggle');
+      const body = document.body;
+      // init
+      const saved = localStorage.getItem('whispyr-theme');
+      if (saved === 'light') {
+        body.classList.add('light-theme');
+        toggle.textContent = 'Dark';
+      } else {
+        toggle.textContent = 'Light';
+      }
+
+      toggle.addEventListener('click', () => {
+        const isLight = body.classList.toggle('light-theme');
+        localStorage.setItem('whispyr-theme', isLight ? 'light' : 'dark');
+        toggle.textContent = isLight ? 'Dark' : 'Light';
+      });
+    })();
+
+    function copyProfileLink() {
+      const url = location.href;
+      navigator.clipboard?.writeText(url).then(() => {
+        alert('Profile link copied to clipboard!');
+      }).catch(() => {
+        prompt('Copy this link', url);
+      });
+    }
+  </script>
+</body>
+</html>

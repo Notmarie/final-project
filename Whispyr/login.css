@@ -1,0 +1,203 @@
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden { display: none; }
+
+.login-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.login-box input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  background: #4a6cf7;
+  color: white;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: #3652d9;
+} 
+
+/* ----- Modal overlay + card (Sapphire hybrid glass + solid) ----- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;                 /* JS will show by toggling inline style or class */
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,0.55);
+  backdrop-filter: blur(6px) saturate(120%);
+  z-index: 1200;
+  padding: 24px;
+}
+
+.modal-overlay[aria-hidden="false"] {
+  display: flex;
+  animation: overlayFade .18s ease;
+}
+
+@keyframes overlayFade { from {opacity:0} to {opacity:1} }
+
+.modal-card {
+  width: 420px;
+  max-width: calc(100% - 48px);
+  border-radius: 16px;
+  overflow: visible;
+  transform: translateY(6px) scale(.995);
+  animation: cardIn .22s cubic-bezier(.2,.9,.2,1) forwards;
+  position: relative;
+  box-shadow: 0 18px 60px rgba(5,10,30,0.6);
+  border: 1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+}
+
+/* cardIn will create soft pop */
+@keyframes cardIn {
+  0% { opacity:0; transform: translateY(12px) scale(.98) }
+  100% { opacity:1; transform: translateY(0) scale(1) }
+}
+
+/* Close (floating glass) */
+.modal-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(10,20,70,0.5);
+  transition: transform .12s ease, opacity .12s ease;
+}
+.modal-close:hover { transform: scale(1.06); opacity: 0.98; }
+
+/* Modal interior layout (visual + form) */
+.modal-inner {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 28px;
+}
+
+/* left visual: sapphire icon / gradient */
+.modal-visual {
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#4364f7 0%, #7a5cff 60%, #b18fff 100%);
+  box-shadow: 0 10px 30px rgba(67,100,247,0.18), inset 0 2px 8px rgba(255,255,255,0.06);
+  color: white;
+  font-size: 34px;
+}
+
+/* form column */
+.modal-form { flex:1; min-width:160px; }
+.modal-form h2 { margin:0 0 6px; font-size:1.25rem; font-weight:800; color: #eef3ff; }
+.modal-sub { margin:0 0 12px; color: rgba(235,245,255,0.8); font-size:0.95rem; }
+
+/* form fields */
+.field { display:block; margin-bottom:10px; }
+.field .label { display:block; margin-bottom:6px; font-weight:700; font-size:0.85rem; color:rgba(220,230,255,0.9) }
+.field input {
+  width:100%;
+  padding:10px 12px;
+  border-radius:10px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #fff;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+.field input:focus { border-color: rgba(120,160,255,0.9); box-shadow: 0 6px 20px rgba(67,100,247,0.08) }
+
+/* actions */
+.modal-actions { display:flex; gap:10px; margin-top:6px; }
+.btn-primary {
+  background: linear-gradient(135deg,#4364f7,#7a5cff);
+  color: white;
+  border: none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:800;
+  box-shadow: 0 10px 30px rgba(67,100,247,0.18);
+}
+.btn-ghost {
+  background: transparent;
+  color: rgba(235,245,255,0.9);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+/* error messages */
+.form-error {
+  background: rgba(255,20,20,0.06);
+  color: #ffd6d6;
+  padding:8px 10px;
+  border-radius:8px;
+  margin-bottom:8px;
+  border:1px solid rgba(255,20,20,0.08);
+}
+
+/* switches & small text */
+.switch-line { margin-top:10px; color: rgba(220,230,255,0.8); font-size:0.9rem; }
+.switch-line a { color: #cfe0ff; text-decoration:underline; }
+
+/* responsive tweaks */
+@media (max-width:520px){
+  .modal-inner { flex-direction:column; padding:18px; gap:12px; }
+  .modal-visual { width:68px;height:68px;border-radius:12px; font-size:28px }
+  .modal-card{ width: 92%; padding: 12px }
+}
+
+/* Prepare for light/dark theme switching */
+:root {
+  --sapphire-bg: rgba(2,6,23,0.55);
+  --sapphire-text: #eef3ff;
+}
+
+/* Prevent background scroll when modal is visible */
+body.modal-open {
+  overflow: hidden;
+}

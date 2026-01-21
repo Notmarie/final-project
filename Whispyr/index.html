@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemstone Chat Community</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="settings1.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Logo with Downloaded Image -->
+    <div class="pixelated-logo" style="background-color: transparent; background-image: url('wisph.png'); background-size: contain; background-repeat: no-repeat; position: fixed; bottom: 20px; right: 20px; width: 120px; height: 120px; z-index: 10; opacity: 0.8;"></div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" aria-label="Wisphyr home">
+            <span class="gem-icon" aria-hidden="true">
+              <!-- Sapphire SVG Logo -->
+              <svg class="sapphire-logo-svg" width="36" height="36" viewBox="0 0 100 100" role="img" aria-label="Sapphire Gem">
+                <defs>
+                  <linearGradient id="sapphireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0F52BA"/>
+                    <stop offset="60%" stop-color="#6A5ACD"/>
+                    <stop offset="100%" stop-color="#C0C0C0"/>
+                  </linearGradient>
+                </defs>
+                <!-- Faceted gem -->
+                <polygon points="50,5 85,35 75,85 25,85 15,35" fill="url(#sapphireGrad)" />
+                <polygon points="50,15 75,35 68,75 32,75 25,35" fill="rgba(255,255,255,0.12)" />
+                <polygon points="50,25 67,37 63,65 37,65 33,37" fill="rgba(255,255,255,0.08)" />
+                <polygon points="50,70 60,80 40,80" fill="#0A2472" opacity="0.25" />
+              </svg>
+            </span>
+            <h1>Wisphyr</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#community" class="nav-link">Community</a>
+            <a href="#chat" class="nav-link">Chat</a>
+            <a href="#profiles" class="nav-link">Profiles</a>
+            
+        </div>
+        <div class="auth-buttons">
+            <button class="login-btn" data-open="signinModal">Sign In</button>
+            <button class="signup-btn" data-open="signupModal">Sign Up</button>
+
+        
+
+            <button class="btn settings-btn"><i class="fas fa-cog"></i></button>
+        </div>
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Connect, Create, Communicate</h1>
+            <p class="hero-subtitle">Join our vibrant community with AI-powered moderation and screen recording</p>
+            <button class="btn cta-btn" onclick="window.location.href='signup.html'">Join Now</button>
+
+            
+        </div>
+        <div class="hero-animation">
+            <div class="chat-bubble bubble-1">Hello!</div>
+            <div class="chat-bubble bubble-2">Welcome!</div>
+            <div class="chat-bubble bubble-3"><i class="fas fa-video"></i> Screen Recording</div>
+            <div class="chat-bubble bubble-4"><i class="fas fa-robot"></i> AI Moderation</div>
+            <div class="gem-sparkle sparkle-1"></div>
+            <div class="gem-sparkle sparkle-2"></div>
+            <div class="gem-sparkle sparkle-3"></div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Powerful Features</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-video"></i></div>
+                <h3>Screen Recording</h3>
+                <p>Share your screen with the community in real-time with our seamless recording feature</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                <h3>AI Moderation</h3>
+                <p>Our intelligent AI keeps conversations respectful and on-topic automatically</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                <h3>Expressive Chat</h3>
+                <p>Express yourself with rich text, emojis, stickers, and multimedia sharing</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Secure Channels</h3>
+                <p>Create public or private channels with customizable security settings</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Showcase -->
+    <section class="community" id="community">
+        <h2 class="section-title">Community Showcase</h2>
+        <div class="showcase-carousel">
+            <div class="showcase-item">
+                <div class="thread-preview">
+                    <div class="thread-header">
+                        <img src="https://i.pinimg.com/736x/0a/14/98/0a1498efb3ffcbc0e001548718246bf4.jpg" alt="User Avatar" class="avatar">
+                        <div class="thread-info">
+                            <h4>Design Inspiration</h4>
+                            <span class="timestamp">2 hours ago</span>
+                        </div>
+                    </div>
+                    <p class="thread-content">Just found this amazing UI design resource! Check it out...</p>
+                    <div class="thread-stats">
+                        <span><i class="fas fa-heart"></i> 24</span>
+                        <span><i class="fas fa-comment"></i> 8</span>
+                    </div>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <div class="thread-preview">
+                    <div class="thread-header">
+                        <img src="https://i.pravatar.cc/40?img=10" alt="User Avatar" class="avatar">
+                        <div class="thread-info">
+                            <h4>Coding Help</h4>
+                            <span class="timestamp">5 hours ago</span>
+                        </div>
+                    </div>
+                    <p class="thread-content">Has anyone worked with the new API? I'm trying to implement...</p>
+                    <div class="thread-stats">
+                        <span><i class="fas fa-heart"></i> 15</span>
+                        <span><i class="fas fa-comment"></i> 12</span>
+                    </div>
+                </div>
+            </div>
+            <div class="showcase-item">
+                <div class="thread-preview">
+                    <div class="thread-header">
+                        <img src="https://i.pravatar.cc/40?img=22" alt="User Avatar" class="avatar">
+                        <div class="thread-info">
+                            <h4>Screen Recording Demo</h4>
+                            <span class="timestamp">1 day ago</span>
+                        </div>
+                    </div>
+                    <p class="thread-content">Recorded a quick tutorial on how to use our new features...</p>
+                    <div class="thread-stats">
+                        <span><i class="fas fa-heart"></i> 42</span>
+                        <span><i class="fas fa-comment"></i> 16</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-controls">
+            <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Sample Chat Interface (matches chat.html) -->
+    <section class="chat-preview" id="chat">
+      <h2 class="section-title">Sample Chat Interface</h2>
+      <p class="section-sub" style="opacity:0.8;margin-top:-6px">This is a visual sample of the in-app chat UI you’ll use.</p>
+
+      <style>
+        /* Scoped styles for sample chat preview */
+        .chat-sample{display:flex;gap:12px;background:var(--dark-bg-lighter);border:1px solid var(--border-color);border-radius:14px;padding:12px;box-shadow:0 10px 24px rgba(6,14,40,0.35)}
+        .chat-sample .left{width:220px;background:rgba(255,255,255,0.02);border:1px solid var(--border-color);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+        .chat-sample .brand{display:flex;align-items:center;gap:8px;font-weight:800}
+        .chat-sample .brand .gem{width:24px;height:24px;border-radius:6px;background:var(--accent-grad)}
+        .chat-sample .channels{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+        .chat-sample .ch-item{padding:8px;border-radius:10px;cursor:default;color:var(--text-color);border:1px solid transparent}
+        .chat-sample .ch-item.active{background:rgba(255,255,255,0.04);border-color:var(--border-color)}
+
+        .chat-sample .center{flex:1;display:flex;flex-direction:column;gap:10px}
+        .chat-sample .header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--border-color);background:rgba(255,255,255,0.02)}
+        .chat-sample .title{font-weight:800}
+        .chat-sample .messages{flex:1;min-height:180px;border:1px solid var(--border-color);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,0.02)}
+        .chat-sample .msg{display:flex;gap:10px}
+        .chat-sample .msg .avatar{width:36px;height:36px;border-radius:8px;overflow:hidden}
+        .chat-sample .msg .avatar img{width:100%;height:100%;object-fit:cover}
+        .chat-sample .bubble{border:1px solid var(--border-color);border-radius:12px;padding:8px;background:rgba(255,255,255,0.02)}
+        .chat-sample .meta{display:flex;gap:8px;align-items:center;font-size:13px;opacity:0.85;margin-bottom:4px}
+        .chat-sample .username{font-weight:800}
+        .chat-sample .composer{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--border-color);border-radius:12px;padding:10px;background:rgba(255,255,255,0.02)}
+        .chat-sample .composer .avatar{width:40px;height:40px;border-radius:8px;overflow:hidden}
+        .chat-sample .composer .controls{flex:1}
+        .chat-sample textarea{width:100%;min-height:64px;border-radius:10px;border:1px solid var(--border-color);padding:8px;background:transparent;color:var(--text-color)}
+        .chat-sample .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+        .chat-sample .btn{padding:8px 12px;border-radius:10px;border:1px solid var(--border-color);background:transparent;color:var(--text-color);cursor:default}
+        .chat-sample .btn-primary{background:var(--accent-grad);border:none;color:white;font-weight:800}
+
+        .chat-sample .right{width:220px;border:1px solid var(--border-color);border-radius:12px;padding:12px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:10px}
+        .chat-sample .member{display:flex;align-items:center;gap:8px}
+        .chat-sample .member .status{width:8px;height:8px;border-radius:50%;margin-left:auto}
+      </style>
+
+      <div class="chat-sample" aria-label="Chat sample">
+        <aside class="left">
+          <div class="brand"><span class="gem"></span><span>Whispyr</span></div>
+          <div class="channels">
+            <div class="ch-item active"># general</div>
+            <div class="ch-item"># design</div>
+            <div class="ch-item"># dev</div>
+            <div class="ch-item"># moderators</div>
+          </div>
+        </aside>
+
+        <main class="center">
+          <div class="header"><div class="title" id="sampleTitle"># general</div><div style="opacity:0.7;font-size:13px">Sample</div></div>
+          <div class="messages">
+            <div class="msg">
+              <div class="avatar"><img src="https://i.pravatar.cc/100?img=12" alt="Sarah"></div>
+              <div class="bubble">
+                <div class="meta"><div class="username">Sarah Johnson</div><div class="time">2h</div></div>
+                <div class="text">Has anyone tried the new screen recording feature? Works great.</div>
+              </div>
+            </div>
+            <div class="msg">
+              <div class="avatar"><img src="https://i.pravatar.cc/100?img=5" alt="Mike"></div>
+              <div class="bubble">
+                <div class="meta"><div class="username">Mike Chen</div><div class="time">3h</div></div>
+                <div class="text">I uploaded a short demo today — feedback welcome!</div>
+              </div>
+            </div>
+            <div class="msg">
+              <div class="avatar"><img src="https://i.pravatar.cc/100?img=38" alt="AI"></div>
+              <div class="bubble">
+                <div class="meta"><div class="username">AI Moderator</div><div class="time">5h</div></div>
+                <div class="text">Reminder: Keep discussions on topic and be kind.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer" role="region" aria-label="Message composer (sample)">
+            <div class="avatar"><img src="https://i.pravatar.cc/100?img=47" alt="You"></div>
+            <div class="controls">
+              <textarea placeholder="Message #general (Shift+Enter for newline)"></textarea>
+              <div class="row">
+                <button class="btn">Attach</button>
+                <button class="btn">😊</button>
+                <div style="margin-left:auto;display:flex;gap:8px">
+                  <button class="btn">Advanced</button>
+                  <button class="btn btn-primary">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="right" aria-label="Members panel (sample)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">Members</div>
+            <div style="color:var(--muted);font-size:13px">24 online</div>
+          </div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+            <div class="member"><img src="https://i.pravatar.cc/100?img=47" style="width:28px;height:28px;border-radius:6px" alt="You"><div>You</div><div class="status" style="background:#4caf50"></div></div>
+            <div class="member"><img src="https://i.pravatar.cc/100?img=12" style="width:28px;height:28px;border-radius:6px" alt="Sarah"><div>Sarah</div><div class="status" style="background:#4caf50"></div></div>
+            <div class="member"><img src="https://i.pravatar.cc/100?img=5" style="width:28px;height:28px;border-radius:6px" alt="Mike"><div>Mike</div><div class="status" style="background:#6b7280"></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Sample Profile Interface (matches profile.html) -->
+    <section class="profiles" id="profiles">
+      <h2 class="section-title">Sample Profile Interface</h2>
+      <p class="section-sub" style="opacity:0.8;margin-top:-6px">This is a visual sample of the user profile UI you’ll use.</p>
+
+      <style>
+        /* Scoped styles for sample profile preview */
+        .profile-sample{background:var(--dark-bg-lighter);border:1px solid var(--border-color);border-radius:14px;padding:12px;box-shadow:0 10px 24px rgba(6,14,40,0.35)}
+        .profile-sample .profile-banner{width:100%;height:160px;border-radius:12px;background:var(--accent-grad);position:relative;overflow:hidden}
+        .profile-sample .profile-card{margin-top:-60px;background:rgba(255,255,255,0.03);border:1px solid var(--border-color);border-radius:12px;padding:18px}
+        .profile-sample .profile-avatar{width:110px;height:110px;border-radius:50%;border:6px solid rgba(255,255,255,0.95);overflow:hidden;margin:-60px auto 10px;background:white}
+        .profile-sample .profile-avatar img{width:100%;height:100%;object-fit:cover}
+        .profile-sample .username{font-weight:800;text-align:center}
+        .profile-sample .handle{color:var(--muted);font-weight:600;margin-left:6px}
+        .profile-sample .status{text-align:center;color:var(--muted);font-style:italic;margin-top:6px}
+        .profile-sample .actions{display:flex;justify-content:center;gap:10px;margin-top:10px}
+        .profile-sample .btn-primary{padding:10px 14px;border-radius:10px;border:none;background:var(--accent-grad);color:white;font-weight:800}
+        .profile-sample .btn-outline{padding:10px 14px;border-radius:10px;border:1px solid var(--border-color);background:transparent;color:var(--text-color)}
+        .profile-sample .bio{max-width:720px;margin:12px auto;color:#dbe7ff;text-align:center}
+        .profile-sample .stats{display:flex;justify-content:center;gap:22px;padding-top:12px;border-top:1px solid var(--border-color);margin-top:12px}
+        .profile-sample .stat{text-align:center}
+        .profile-sample .stat .value{font-weight:800;color:var(--sapphire)}
+        .profile-sample .stat .label{color:var(--muted)}
+        .profile-sample .links{display:flex;gap:8px;justify-content:center;margin-top:12px}
+        .profile-sample .pill{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid var(--border-color);color:var(--text-color)}
+      </style>
+
+      <div class="profile-sample" aria-label="Profile sample">
+        <div class="profile-banner" role="img" aria-label="Sapphire banner"></div>
+        <div class="profile-card">
+          <div class="profile-avatar"><img src="https://i.pravatar.cc/300?img=47" alt="Profile avatar"></div>
+          <div class="username">@Jordan <span class="handle">✦ Sapphire Tier</span></div>
+          <div class="status">Status: "Building cool stuff 🚀"</div>
+          <div class="actions">
+            <button class="btn-primary">Edit Profile</button>
+            <button class="btn-outline">Message</button>
+            <button class="btn-outline">Copy Profile Link</button>
+          </div>
+          <p class="bio">Designer • Frontend tinkerer • Gamer • Loves making UI that sparkles like a sapphire — available for collaborations and tutorials.</p>
+          <div class="stats">
+            <div class="stat"><div class="value">128</div><div class="label">Posts</div></div>
+            <div class="stat"><div class="value">45</div><div class="label">Recordings</div></div>
+            <div class="stat"><div class="value">892</div><div class="label">Reactions</div></div>
+          </div>
+          <div class="links">
+            <div class="pill">View feed</div>
+            <div class="pill">Open chat</div>
+            <div class="pill">Share</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Moderation Dashboard Preview -->
+    <section class="moderation" id="moderation">
+        <h2 class="section-title">Moderation Dashboard</h2>
+        <div class="dashboard-preview">
+            <div class="dashboard-header">
+                <h3>Content Moderation</h3>
+                <div class="dashboard-filters">
+                    <select class="filter-select">
+                        <option>All Flags</option>
+                        <option>High Priority</option>
+                        <option>Medium Priority</option>
+                        <option>Low Priority</option>
+                    </select>
+                    <button class="refresh-btn"><i class="fas fa-sync-alt"></i></button>
+                </div>
+            </div>
+            <div class="flagged-content">
+                <div class="flagged-item high-priority">
+                    <div class="flag-info">
+                        <span class="flag-severity"><i class="fas fa-exclamation-triangle"></i> High</span>
+                        <span class="flag-time">5 min ago</span>
+                    </div>
+                    <div class="flag-content">
+                        <p class="flag-text">This content has been flagged for review by AI moderation.</p>
+                        <div class="flag-meta">
+                            <span class="flag-channel">#general</span>
+                            <span class="flag-user">Anonymous User</span>
+                        </div>
+                    </div>
+                    <div class="flag-actions">
+                        <button class="flag-action approve"><i class="fas fa-check"></i></button>
+                        <button class="flag-action warn"><i class="fas fa-exclamation"></i></button>
+                        <button class="flag-action delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+                <div class="flagged-item medium-priority">
+                    <div class="flag-info">
+                        <span class="flag-severity"><i class="fas fa-exclamation"></i> Medium</span>
+                        <span class="flag-time">15 min ago</span>
+                    </div>
+                    <div class="flag-content">
+                        <p class="flag-text">This content has been flagged for review by AI moderation.</p>
+                        <div class="flag-meta">
+                            <span class="flag-channel">#development</span>
+                            <span class="flag-user">User123</span>
+                        </div>
+                    </div>
+                    <div class="flag-actions">
+                        <button class="flag-action approve"><i class="fas fa-check"></i></button>
+                        <button class="flag-action warn"><i class="fas fa-exclamation"></i></button>
+                        <button class="flag-action delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-insights">
+                <h4>AI Moderation Insights</h4>
+                <div class="insight-chart">
+                    <div class="chart-placeholder">
+                        <div class="chart-bar" style="height: 60%;"></div>
+                        <div class="chart-bar" style="height: 30%;"></div>
+                        <div class="chart-bar" style="height: 80%;"></div>
+                        <div class="chart-bar" style="height: 45%;"></div>
+                        <div class="chart-bar" style="height: 25%;"></div>
+                    </div>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-color"></span> Flagged Content</span>
+                        <span class="legend-item"><span class="legend-color"></span> Approved</span>
+                        <span class="legend-item"><span class="legend-color"></span> Removed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <span class="gem-icon"><i class="fas fa-gem"></i></span>
+                <h2>Wisphyr</h2>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Gemstone Chat. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="chat.js"></script>
+    <script src="settings.js"></script> 
+    <script src="animation.js"></script> 
+    <script src="recorder.js"></script> 
+    <script src="auth.js"></script> 
+
+    <!-- SIGN IN MODAL -->
+  <div id="signinModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="signinTitle">
+  <div class="modal-card" role="document">
+    <button class="modal-close" data-close="signinModal" aria-label="Close">&times;</button>
+
+    <div class="modal-inner">
+      <div class="modal-visual">
+        <div class="sapphire-icon" aria-hidden="true">💎</div>
+      </div>
+
+      <div class="modal-form">
+        <h2 id="signinTitle">Sign in to Wisphyr</h2>
+        <p class="modal-sub">Welcome back — continue where you left off.</p>
+
+        <div id="signinError" class="form-error" aria-live="polite" style="display:none"></div>
+
+        <label class="field">
+          <span class="label">Username</span>
+          <input id="signinUsername" type="text" autocomplete="username" />
+        </label>
+
+        <label class="field">
+          <span class="label">Password</span>
+          <input id="signinPassword" type="password" autocomplete="current-password" />
+        </label>
+
+        <div class="modal-actions">
+          <button id="signinBtn" class="btn-primary">Sign In</button>
+          <button class="btn-ghost" data-close="signinModal">Cancel</button>
+        </div>
+
+        <p class="switch-line">Don't have an account? <a href="#" id="openSignupLink">Create account</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN UP MODAL -->
+<div id="signupModal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="signupTitle">
+  <div class="modal-card" role="document">
+    <button class="modal-close" data-close="signupModal" aria-label="Close">&times;</button>
+
+    <div class="modal-inner">
+      <div class="modal-visual">
+        <div class="sapphire-icon" aria-hidden="true">✦</div>
+      </div>
+
+      <div class="modal-form">
+        <h2 id="signupTitle">Create your Wisphyr account</h2>
+        <p class="modal-sub">Join the Sapphire community — it only takes a minute.</p>
+
+        <div id="signupError" class="form-error" aria-live="polite" style="display:none"></div>
+
+        <label class="field">
+          <span class="label">Username</span>
+          <input id="signupUsername" type="text" autocomplete="username" />
+        </label>
+
+        <label class="field">
+          <span class="label">Password</span>
+          <input id="signupPassword" type="password" autocomplete="new-password" />
+        </label>
+
+        <label class="field">
+          <span class="label">Confirm password</span>
+          <input id="signupConfirm" type="password" autocomplete="new-password" />
+        </label>
+
+        <div class="modal-actions">
+          <button id="signupBtn" class="btn-primary">Create account</button>
+          <button class="btn-ghost" data-close="signupModal">Cancel</button>
+        </div>
+
+        <p class="switch-line">Already have an account? <a href="#" id="openSigninLink">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+ 
+
+
+    
+
+
+
+
+
+
+</body>
+</html>

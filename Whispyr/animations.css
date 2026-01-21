@@ -1,0 +1,393 @@
+/* Animations for Gemstone Chat Community */
+
+/* Sparkle Animation for Gem Icon */
+@keyframes sparkle {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Glitter Effect for Sapphire Elements */
+.gem-sparkle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: white;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sparkle-1 {
+    top: 20%;
+    left: 60%;
+    animation: glitter 4s ease-in-out infinite;
+}
+
+.sparkle-2 {
+    top: 40%;
+    left: 75%;
+    animation: glitter 5s ease-in-out 1s infinite;
+}
+
+.sparkle-3 {
+    top: 60%;
+    left: 65%;
+    animation: glitter 6s ease-in-out 2s infinite;
+}
+
+@keyframes glitter {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+    }
+    20% {
+        opacity: 0.8;
+        transform: scale(1.2) rotate(45deg);
+    }
+    40% {
+        opacity: 0;
+        transform: scale(0.5) rotate(90deg);
+    }
+    60% {
+        opacity: 0.6;
+        transform: scale(1) rotate(135deg);
+    }
+    80% {
+        opacity: 0;
+        transform: scale(0.5) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+    }
+}
+
+/* Floating Chat Bubbles Animation */
+.chat-bubble {
+    position: absolute;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 15px rgba(10, 36, 114, 0.15);
+    font-size: 14px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.bubble-1 {
+    top: 20%;
+    right: 15%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.bubble-2 {
+    top: 35%;
+    right: 25%;
+    animation: float 10s ease-in-out 1s infinite;
+}
+
+.bubble-3 {
+    top: 50%;
+    right: 10%;
+    animation: float 9s ease-in-out 2s infinite;
+}
+
+.bubble-4 {
+    top: 65%;
+    right: 20%;
+    animation: float 11s ease-in-out 3s infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+/* Sapphire Shimmer Effect for Cards and Buttons */
+.feature-card::before,
+.cta-btn::before,
+.signup-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.3) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    animation: shimmer 6s infinite;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.feature-card,
+.cta-btn,
+.signup-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:hover::before,
+.cta-btn:hover::before,
+.signup-btn:hover::before {
+    opacity: 1;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) rotate(30deg);
+    }
+    100% {
+        transform: translateX(100%) rotate(30deg);
+    }
+}
+
+/* Pulse Animation for Notifications */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.ai-flag {
+    animation: pulse 2s infinite;
+}
+
+/* Fade In Animation for Sections */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title,
+.features-container,
+.showcase-carousel,
+.chat-container,
+.profile-preview,
+.dashboard-preview {
+    animation: fadeIn 1s ease-out;
+}
+
+/* Typing Animation for Chat Input */
+@keyframes typing {
+    0% {
+        width: 0;
+    }
+    50% {
+        width: 100%;
+    }
+    100% {
+        width: 0;
+    }
+}
+
+.typing-indicator {
+    display: inline-block;
+    width: 50px;
+    height: 20px;
+    position: relative;
+}
+
+.typing-indicator::after {
+    content: '...';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    overflow: hidden;
+    animation: typing 2s infinite;
+}
+
+/* Sapphire Glow Effect */
+.sapphire-glow {
+    position: relative;
+}
+
+.sapphire-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    box-shadow: 0 0 15px rgba(15, 82, 186, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sapphire-glow:hover::after {
+    opacity: 1;
+}
+
+/* Mobile Menu Animation */
+.nav-active {
+    transform: translateX(0);
+}
+
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toggle .bar:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.toggle .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.toggle .bar:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Gem Rotation Animation */
+@keyframes gemRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(5deg);
+    }
+    50% {
+        transform: rotate(0deg);
+    }
+    75% {
+        transform: rotate(-5deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.gem-icon {
+    display: inline-block;
+    animation: gemRotate 5s ease-in-out infinite, sparkle 3s infinite;
+}
+
+/* Sapphire Background Shimmer */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 82, 186, 0.05) 0%,
+        rgba(106, 90, 205, 0.1) 50%,
+        rgba(15, 82, 186, 0.05) 100%
+    );
+    animation: backgroundShimmer 10s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes backgroundShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Responsive Animation Adjustments */
+@media (max-width: 768px) {
+    .chat-bubble {
+        display: none;
+    }
+    
+    .gem-sparkle {
+        display: none;
+    }
+}
+
+/* Dark mode animation adjustments */
+body.dark-theme .chat-bubble {
+    background: rgba(255, 255, 255, 0.08);
+    color: #E6E9EF;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(106, 90, 205, 0.25);
+}
+
+body.dark-theme .gem-sparkle {
+    background-color: rgba(255, 255, 255, 0.85);
+    opacity: 0.6;
+}
+
+body.dark-theme .feature-card::before,
+body.dark-theme .cta-btn::before,
+body.dark-theme .signup-btn::before {
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+}
+
+body.dark-theme .hero::before {
+    background: linear-gradient(
+        135deg,
+        rgba(15, 82, 186, 0.08) 0%,
+        rgba(106, 90, 205, 0.12) 50%,
+        rgba(15, 82, 186, 0.08) 100%
+    );
+}
